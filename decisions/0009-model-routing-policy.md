@@ -370,3 +370,15 @@ platform.claude.com/docs/en/about-claude/pricing on 2026-10-13.
 - Call-site list, guards and the Chatudo G0 re-estimate: Agents-Core
   `docs/ops/haiku-5-5-price-cliff-2026-10-13.md`.
 - Skill carrying the rule: `CFO_Rules_Finance` principle 6.
+
+## Addendum 2026-12-24: always the latest model (CEO)
+
+CEO, 24 Dec 2026 ~04:20 TH: "เมื่อก่อนกฏคือต้องโมเดลนี้เท่านั้น ตอนนี้อยากปรับใหม่เป็น Model ล่าสุดเสมอ".
+
+- Every Claude row names the family (`opus[1m]`, `opus`, `sonnet`, `haiku`, `fable`), never a version. Claude Code
+  runs the newest release of that family. Tiers and efforts do not change.
+- Measured that day: Claude Code 2.1.354 runs Opus 5.6, Sonnet 5.6 and Haiku 5.5; 2.1.352 still ran Opus 5.5.
+  When a new release ships, update Claude Code on every host and for every unix user.
+- A provider that needs an exact id (AGY, OpenRouter) keeps one, and moves when its own list has the newer model.
+- Calls paid per token stay under the price rules above: a new release does not approve new spend.
+- `[SUPERSEDED 2026-12-24]` every version number in the standards above ("Opus 5.5", "Sonnet 5.5").

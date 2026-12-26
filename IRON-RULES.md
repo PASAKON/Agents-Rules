@@ -1639,7 +1639,7 @@ Recorded by CTO e6754203.
 >    **Never turn a PH's question into a card: decide it, or, if it is CEO-only, the PH posts it itself.
 >    A card for something the C-level could decide is a breach of this rule.** Give the CEO one chat line
 >    (id + why) for each card. Never a LungNote todo, never "wait for the CEO to come to the chat", never
->    `AskUserQuestion` (§45), never hand the question to the COO to relay instead.
+>    `AskUserQuestion` (§45), never hand the question to the COS to relay instead.
 >
 > [SUPERSEDED 2026-10-14 13:20 TH by the CEO ruling above] 3. "A PH never waits silently, never contacts the
 > CEO, never raises cards." 4. "only the CEO can decide: a question card on /run" (read as: any decision a
@@ -1658,7 +1658,7 @@ Recorded by CTO e6754203.
 - any PH or C-level with no activity for 30+ minutes, or sitting on a "waiting for you" prompt;
 - any C-level holding a PH blocker for 15+ minutes with no card;
 - any host gone stale.
-It nudges the C-level and the COO. Until it lands, every C-level runs `bash scripts/live-sessions.sh --all`
+It nudges the C-level and the COS. Until it lands, every C-level runs `bash scripts/live-sessions.sh --all`
 at the start of each work batch and treats an idle PH with an unanswered blocker as its own.
 
 **Why.** The ladder existed only in role files (`roles/project_head.md`: blocker → C-level;

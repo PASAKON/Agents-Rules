@@ -1450,8 +1450,9 @@ the `delegate_task` hook (task-ae42c0a7). Both merged after the same review gate
 > 2. Wait with no model in the loop: `node scripts/relay-request.mjs wait <id> --timeout <s>`
 >    (exit 0 = the CEO pressed Done; anything else = dismissed, expired or timed out). Carry on with
 >    work that does not need the login meanwhile.
-> 3. The CEO logs in once and saves the taps as a login recipe; every later login on that site is
->    his Auto login + Face ID. The replay pauses at an SMS/2FA code until he presses "กรอกแล้ว ไปต่อ".
+> 3. The CEO logs in by hand on the relay page, types any SMS/2FA code there, and presses "เสร็จแล้ว".
+>    The relay page has no saved accounts and no recorded login (CEO 2026-12-27, Q-20261226-2202-5edc;
+>    `[SUPERSEDED 2026-12-27]` "saves the taps as a login recipe; every later login is his Auto login + Face ID").
 > 4. Confirm the login from the site itself, then go on. Never ask the CEO to type a code into chat,
 >    never take his desk browser, never poll a login tab with a model.
 >

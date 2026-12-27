@@ -13,7 +13,7 @@ Verbatim quotes from project source files. **Do not paraphrase these in code rev
 > language · §38 TOON · §39 no em dash · §40 LungNote SID tag · §41 graph-readable
 > wiki · §42 browser is a C-level decision · §43 suspect the environment first ·
 > §44 rules as values not adjectives · §45 no blocking prompts unattended ·
-> §46 a rented GPU is watched until dead · §47 check the research library first · §48 disk and transcript hygiene (disk part superseded by §61) · §49 Drive: the skill is the rule · §50 every session visible, every teardown proves identity · §60 a browser login goes through the relay request + recipe · §61 disk lifecycle: every byte has an owner, a class, a clock and a ledger row · §62 merge and deploy belong to the CTO online on Contabo · §63 stuck work climbs the ladder at once; a C-level decides its lane, a PH posts a CEO-only question card itself · §64 wake a session only for a real event; a zero-model script checks first · §65 work goes to the least-full host; the CTO runs only on Contabo.
+> §46 a rented GPU is watched until dead · §47 check the research library first · §48 disk and transcript hygiene (disk part superseded by §61) · §49 Drive: the skill is the rule · §50 every session visible, every teardown proves identity · §60 a browser login goes through a relay request · §61 disk lifecycle: every byte has an owner, a class, a clock and a ledger row · §62 merge and deploy belong to the CTO online on Contabo · §63 stuck work climbs the ladder at once; a C-level decides its lane, a PH posts a CEO-only question card itself · §64 wake a session only for a real event; a zero-model script checks first · §65 work goes to the least-full host; the CTO runs only on Contabo.
 >
 > **The other 21 are MoonieX-specific** (Vercel deploy, Supabase, migrations,
 > cron, fal.ai queue, design system, Drive convention, …) and live in
@@ -1434,7 +1434,7 @@ the `delegate_task` hook (task-ae42c0a7). Both merged after the same review gate
 
 ---
 
-## Section 60 — A browser login goes through the relay: request, record once, auto-run after (CEO 2026-10-01, owner CTO)
+## Section 60 — A browser login goes through the relay: open a request, the CEO logs in by hand (CEO 2026-10-01, changed 2026-12-27, owner CTO)
 
 > **The card — every session, every role, every machine, from now on:**
 > 1. Blocked on a website login → **check the inventory first**: `node scripts/relay-inventory.mjs --site <site>`

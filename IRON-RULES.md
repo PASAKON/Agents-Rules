@@ -13,7 +13,7 @@ Verbatim quotes from project source files. **Do not paraphrase these in code rev
 > language · §38 TOON · §39 no em dash · §40 LungNote SID tag · §41 graph-readable
 > wiki · §42 browser is a C-level decision · §43 suspect the environment first ·
 > §44 rules as values not adjectives · §45 no blocking prompts unattended ·
-> §46 a rented GPU is watched until dead · §47 check the research library first · §48 disk and transcript hygiene (disk part superseded by §61) · §49 Drive: the skill is the rule · §50 every session visible, every teardown proves identity · §60 a browser login goes through the relay request + recipe · §61 disk lifecycle: every byte has an owner, a class, a clock and a ledger row · §62 merge and deploy belong to the CTO online on Contabo · §63 stuck work climbs the ladder at once; a C-level decides its lane, a PH posts a CEO-only question card itself · §64 wake a session only for a real event; a zero-model script checks first · §65 work goes to the least-full host; the CTO runs only on Contabo.
+> §46 a rented GPU is watched until dead · §47 check the research library first · §48 disk and transcript hygiene (disk part superseded by §61) · §49 Drive: the skill is the rule · §50 every session visible, every teardown proves identity · §60 a browser login goes through a relay request · §61 disk lifecycle: every byte has an owner, a class, a clock and a ledger row · §62 merge and deploy belong to the CTO online on Contabo · §63 stuck work climbs the ladder at once; a C-level decides its lane, a PH posts a CEO-only question card itself · §64 wake a session only for a real event; a zero-model script checks first · §65 work goes to the least-full host; the CTO runs only on Contabo · §66 secrets: one home, named, scoped, expiring; a leak is rotated.
 >
 > **The other 21 are MoonieX-specific** (Vercel deploy, Supabase, migrations,
 > cron, fal.ai queue, design system, Drive convention, …) and live in
@@ -399,13 +399,15 @@ Anything short of these two → leave it alone. "It was right there in my chat a
 2. **No silent changes.** Every create / rotate / delete = an append to the registry Changelog (date · logical key · action · who · why · old-last4→new-last4) in the same change-set. A key changed without a Changelog line is a P1.
 3. **Update ALL stores at once.** One logical secret often lives under different var names in webapp (Vercel) vs claudeflow (`.env`) — e.g. `SUPABASE_SERVICE_ROLE_KEY` (webapp) is the SAME key as `SUPABASE_SERVICE_KEY` (claudeflow). Rotating one store but not the other = the "works in prod, 401 locally" split. Update every store in the registry row, then verify the consumer (`curl` the cron/endpoint → expect `ok:true`).
 4. **Values never live in the wiki or git** — names + purpose only.
-5. **Creating or deleting a provider key is the C-level's call, with no card per key, in every project
-   including Org-Infra** (CEO 2026-10-26, Q-20261026-0814-e94a, choice "ทุก project รวม Org-Infra", with his
+5. **Creating or deleting a provider key is the C-level's call, with no card per key, in the key's own
+   repo project, never Org-Infra** (Q-20261026-1118-4d3d; first ruled CEO 2026-10-26, Q-20261026-0814-e94a, choice "ทุก project รวม Org-Infra", with his
    note "จริง ๆ ทุกโปรเจคควรเอาไปใส่ ORG infa นะ แล้ว แยก Scpoe ให้ชัดเจนว่าอันไหนใครใช้ได้"). It runs only
    through Agents-Core `CTO_Procedure_KeyFetch`: a worker pipes the value straight into Infisical, no model
    sees it, and items 1–4 still apply (registry first, one Changelog line per create or delete, every store
-   updated). Every project's keys move into Org-Infra with a clear scope per consumer; the move waits for its
-   scope design.
+   updated). `[SUPERSEDED 2026-10-26]` "Every project's keys move into Org-Infra with a clear scope per
+   consumer; the move waits for its scope design." The CEO, 2026-10-26 18:53 TH (Q-20261026-1118-4d3d): stay on
+   Infisical's free plan; each repo's own project is the wall, nothing moves into Org-Infra, and the tools refuse
+   Org-Infra (§66).
 
 > CEO (verbatim, 2026-06-13): "อยากให้ Dev + Coder ทุกตัวรู้ว่า API Key ชื่อนี้ ใช้สำหรับอะไร และใครเป็นคนทำ … ก่อนจะเริ่มสร้างใหม่ เชคว่ามีแล้วชื่ออะไร"
 
@@ -1434,7 +1436,7 @@ the `delegate_task` hook (task-ae42c0a7). Both merged after the same review gate
 
 ---
 
-## Section 60 — A browser login goes through the relay: request, record once, auto-run after (CEO 2026-10-01, owner CTO)
+## Section 60 — A browser login goes through the relay: open a request, the CEO logs in by hand (CEO 2026-10-01, changed 2026-12-27, owner CTO)
 
 > **The card — every session, every role, every machine, from now on:**
 > 1. Blocked on a website login → **check the inventory first**: `node scripts/relay-inventory.mjs --site <site>`
@@ -1450,8 +1452,9 @@ the `delegate_task` hook (task-ae42c0a7). Both merged after the same review gate
 > 2. Wait with no model in the loop: `node scripts/relay-request.mjs wait <id> --timeout <s>`
 >    (exit 0 = the CEO pressed Done; anything else = dismissed, expired or timed out). Carry on with
 >    work that does not need the login meanwhile.
-> 3. The CEO logs in once and saves the taps as a login recipe; every later login on that site is
->    his Auto login + Face ID. The replay pauses at an SMS/2FA code until he presses "กรอกแล้ว ไปต่อ".
+> 3. The CEO logs in by hand on the relay page, types any SMS/2FA code there, and presses "เสร็จแล้ว".
+>    The relay page has no saved accounts and no recorded login (CEO 2026-12-27, Q-20261226-2202-5edc;
+>    `[SUPERSEDED 2026-12-27]` "saves the taps as a login recipe; every later login is his Auto login + Face ID").
 > 4. Confirm the login from the site itself, then go on. Never ask the CEO to type a code into chat,
 >    never take his desk browser, never poll a login tab with a model.
 >
@@ -1480,12 +1483,16 @@ Between 16–22 Nov 2026, agents opened 10 separate relay login requests for Tik
 ## Section 61 — Disk lifecycle: every byte has an owner, a class, a clock and a ledger row (CEO 2026-10-01, owner CTO)
 
 > **The card: every agent, every machine.**
-> 1. Write only inside your container: `$WORK_DIR` (`Work/<task-id>/`), your worktree, or your own session scratch.
->    Files you keep go in `out/`; everything else goes in `tmp/`. That is the only disk decision an agent makes.
+> 1. Put every new byte you produce (downloads, renders, generated and temp files) inside your container:
+>    `$WORK_DIR` (`Work/<task-id>/`), your worktree, or your own session scratch. Files you keep go in `out/`;
+>    everything else goes in `tmp/`. That is the only disk decision an agent makes. Editing a checkout, `memory/`,
+>    a skill or a wiki you own is not a disk-lifecycle decision.
 > 2. Before anything of 1 GB or more, set `expect_gb`. After the work, free space must stay at or above
 >    5 GB and at or above the host's red band.
 > 3. At the end, run `workdir.py close <task> --archive`. A session closes holding 0 bytes in ended containers.
-> 4. Never delete a PROTECTED path, and never delete a local ASSET copy until its Drive md5 has been read back.
+> 4. When reclaiming space, never delete a PROTECTED path, and never delete a local ASSET copy until its Drive md5
+>    has been read back. Editing content you own (removing a wrong memory file, a stale line in your repo) is an
+>    edit, not a delete under §61.
 > Everything after that (archiving on a clock, garbage sweeps, clean-up after a crash) belongs to `janitor@<machine>`,
 > a scheduled tool, not a session. Full design, numbers and build list: [ADR 0033](decisions/0033-disk-lifecycle-owner-class-clock-ledger.md).
 
@@ -1730,3 +1737,47 @@ verbatim: "ไม่ควรเลือก MAC หรือ WINDOW ก่อ�
 สามารถ เขียน Skills เรียนรู้ ได้ในแต่ ละสายงานและ Project ของตัวเอง เพื่อส่งมา ให้ CTO หรือ CMO ตรวจ". The 80% is his
 example and a starting value; it lives in config. Details: Agents-Core `CLAUDE.md` (§Which host runs the work, §The
 CTO runs only on Contabo) and `roles/project_head.md` (row "Bugs and skills"). Recorded by CTO Main (cto-fresh).
+
+## Section 66 — Secrets: one home, named, scoped, expiring; a leak is rotated (CEO 2026-10-27, owner CTO)
+
+> CEO 2026-10-27 ~13:40 TH, order O-20261027-1347-4e62 (verbatim): "ขออีก 1 ตัว เกี่ยวกับ HQSecrurity อันนี้ใช้ Fable 5.1
+> เหมือนกัน จะเอามาจัดการ เรื่องของ ORG Infa และ กฏการใช้งานโดย รวม การป้องกัน Key หลุดและ Scopr ของ Key และจะ จัดการ Key ใน
+> โปรเจคเก่าๆ ที่ยังต้องอยู่บน เครื่องอยู่ จะย้ายไปและ Revoke ทุกอัน รวมถึง Broser Operator หรือ Worker และกฏการ เข้า เว้ปไปเอา
+> Key และการตั้งชื่อและ Scope และวันหมดอายุ(ถ้ามี) ด้วย และ ระบบ Debug ย้อนหลังด้วยว่าใครเอาไปใช้ Agent ตัวไหนอะไรยังไง"
+
+> **The rule, every session and worker, every machine:**
+> 1. **One home.** A key lives in the Infisical project named after its GitHub repo. `Org-Infra` holds only
+>    org-wide account keys, and only the CEO enters them. Tools refuse Org-Infra, and nothing moves into it
+>    on the free plan (Q-20261026-1118-4d3d). No new `.env`, and no new line in an old one.
+> 2. **Named before it exists.** Variable `<PROVIDER>_[<WHICH>_]<KIND>[_<ACCESS>]`. Provider page
+>    `<brand>-<project>-<env>-<access>-exp<YYYY-MM-DD>`, at most 40 characters. Metadata: purpose,
+>    `provider_name`, `console_url`, `scope`, `expires`, `owner`. The KeyFetch script refuses a write without
+>    them before it clicks.
+> 3. **Scoped.** The smallest scope the provider offers. Read-only unless the job writes. One key per
+>    project, never one value shared across projects.
+> 4. **Expiring.** The expiry is set at the provider whenever it offers one. Otherwise `expires=none-offered`
+>    and a rotate-by date in the page name. The date reaches the CEO's deadline feed 14 days early.
+> 5. **Read only by the process that uses it**, through `infisical run` or the org wrappers. Never from
+>    `/etc/infisical/*`, `/proc/*/environ` or a printed environment. A stub under a wrapper prints argc only.
+> 6. **Fetched only through `CTO_Procedure_KeyFetch`.** The login goes through the relay (§60). The value goes
+>    from the page into Infisical, and no model sees it.
+> 7. **A leak is rotated forward at once.** A leak is a value in chat, a screenshot, a log, a commit, a card,
+>    a letter, a prompt or a transcript. The steps: tag `leaked` → new key → Infisical → verify the consumer
+>    → revoke the old key → a look-back of who saw it, plus one registry Changelog line (§34).
+> 8. **Revoke only after the replacement is verified.** If another lane uses the key, tell that lane first.
+>    A key that is being abused right now is revoked first.
+> 9. **Leak guards stay on, and none is bypassed:** gitleaks before commit and push, GitHub secret scanning
+>    and push protection on the public repos, the session hook, Run card redaction.
+>
+> The full text, with what each rule protects: Agents-Core skill `ALL_Rules_Secrets`.
+
+**Why.** `CLAUDE.md` §Secrets and PLAN.md already held these rules, spread over four documents, and §34 item
+5 still pointed at Org-Infra after the CEO's free-plan ruling. Measured on 2026-09-25 (PLAN §1):
+- one variable name held three different bots' tokens;
+- at least seven values were shared between two projects;
+- seven leaked keys were still live;
+- three keys expired with no warning.
+
+On 2026-10-26 a fake binary under the hub wrapper printed the real database URL, and the password had to be
+rotated. On 2026-10-27 both public repos had GitHub secret scanning and push protection off. Recorded by
+PH HQSecurity #0de446ff from security_engineer task-0d3ec506 (Agents-Core PR #518).
